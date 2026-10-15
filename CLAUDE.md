@@ -142,11 +142,12 @@ Binaires GitHub dans `~/.local/bin/` (sans sudo) + quelques paquets apt :
 | `dot_claude/modify_settings.json` | `~/.claude/settings.json` | Claude Code (permissions, hooks rtk + anti-trailer, statusLine). Script `modify_` : base versionnée fusionnée avec le fichier local, dont les clés locales (`autoMode`, infra Edgemind) ne sont **jamais** versionnées |
 | `dot_claude/hooks/executable_no-assistant-trailer.sh` | `~/.claude/hooks/no-assistant-trailer.sh` | Hook PreToolUse : refuse un message git portant une attribution à l'assistant |
 | `dot_claude/agents/` | `~/.claude/agents/` | Sous-agents sur Haiku : `Explore` (remplace l'intégré, qui tourne sur le modèle principal) et `log-analyst` (builds, tests, CI) |
+| `dot_claude/skills/` | `~/.claude/skills/` | Skills chargés à la demande : `commit` (message court, sans attribution) et `mr` (MR GitLab par ID numérique, `Closes #N`, suivi des tickets) |
 | `dot_claude/executable_statusline.sh` | `~/.claude/statusline.sh` | Status line Tokyo Night (dossier, branche git, modèle, % contexte, % session 5h + reset) |
 | `dot_claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Instructions globales Claude (inclut RTK, env-tokens, feedback via `@`) |
 | `dot_claude/private_RTK.md` | `~/.claude/RTK.md` | Référence RTK (Rust Token Killer) |
 | `dot_claude/env-tokens.md` | `~/.claude/env-tokens.md` | Doc d'usage des tokens d'env (GITLAB_TOKEN, SONAR_TOKEN) — pas de valeurs |
-| `dot_claude/feedback.md` | `~/.claude/feedback.md` | Règles de travail Claude (pas de `git push`, descriptions de MR) |
+| `dot_claude/feedback.md` | `~/.claude/feedback.md` | Règles de travail Claude toujours chargées (pas de `git push`, pas d'artifact, pas de trailer) ; le détail MR est dans le skill `mr` |
 | `dot_m2/settings.xml.tmpl` | `~/.m2/settings.xml` | Maven settings (Nexus credentials via template) |
 | `private_dot_ssh/private_config.tmpl` | `~/.ssh/config` | SSH config (GitHub, GitLab, serveurs) |
 | `dot_local/bin/executable_tools-update` | `~/.local/bin/tools-update` | Script de vérification/mise à jour des outils |
