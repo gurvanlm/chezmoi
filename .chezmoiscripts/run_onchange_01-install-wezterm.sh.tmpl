@@ -83,6 +83,10 @@ fi
 if ! command -v xdg-terminal-exec &> /dev/null; then
     sudo apt-get install -y xdg-terminal-exec 2>/dev/null || true
 fi
+# notify-send, used by the Claude Code notification hook
+if ! command -v notify-send &> /dev/null; then
+    sudo apt-get install -y libnotify-bin
+fi
 mkdir -p ~/.config
 if [ ! -f ~/.config/xdg-terminals.list ] || ! grep -q 'org.wezfurlong.wezterm.desktop' ~/.config/xdg-terminals.list; then
     echo "Setting wezterm as xdg-terminal-exec default..."
