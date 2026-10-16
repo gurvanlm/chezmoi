@@ -139,9 +139,8 @@ Binaires GitHub dans `~/.local/bin/` (sans sudo) + quelques paquets apt :
 | `dot_config/Code/User/settings.json` | `~/.config/Code/User/settings.json` | VS Code settings (Tokyo Night) |
 | `dot_config/mimeapps.list` | `~/.config/mimeapps.list` | Associations MIME XDG (`.md` → VS Code, handlers chatbox/claude-cli) |
 | `dot_config/nvim/` | `~/.config/nvim/` | Neovim config (lazy.nvim, Tokyo Night, plugins) |
-| `dot_claude/modify_settings.json` | `~/.claude/settings.json` | Claude Code (permissions, hooks rtk + anti-trailer + notification, statusLine). Script `modify_` : base versionnée fusionnée avec le fichier local, dont les clés locales (`autoMode`, infra Edgemind) ne sont **jamais** versionnées |
+| `dot_claude/modify_settings.json` | `~/.claude/settings.json` | Claude Code (permissions, hooks rtk + anti-trailer, statusLine). Script `modify_` : base versionnée fusionnée avec le fichier local, dont les clés locales (`autoMode`, infra Edgemind) ne sont **jamais** versionnées |
 | `dot_claude/hooks/executable_no-assistant-trailer.sh` | `~/.claude/hooks/no-assistant-trailer.sh` | Hook PreToolUse : refuse un message git portant une attribution à l'assistant |
-| `dot_claude/hooks/executable_notify.sh` | `~/.claude/hooks/notify.sh` | Hook Notification : `notify-send` quand Claude attend une permission ou a fini (inactif) ; muet sans `notify-send` |
 | `dot_claude/agents/` | `~/.claude/agents/` | Sous-agents sur Haiku : `Explore` (remplace l'intégré, qui tourne sur le modèle principal) et `log-analyst` (builds, tests, CI) |
 | `dot_claude/skills/` | `~/.claude/skills/` | Skills chargés à la demande : `commit` (message court, sans attribution) et `mr` (MR GitLab par ID numérique, `Closes #N`, suivi des tickets) |
 | `dot_claude/executable_statusline.sh` | `~/.claude/statusline.sh` | Status line Tokyo Night (dossier, branche git, modèle, % contexte, % session 5h + reset) |

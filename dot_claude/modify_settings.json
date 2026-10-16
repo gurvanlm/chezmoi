@@ -53,17 +53,6 @@ base=$(cat <<'JSON'
           }
         ]
       }
-    ],
-    "Notification": [
-      {
-        "matcher": "permission_prompt|idle_prompt",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/notify.sh"
-          }
-        ]
-      }
     ]
   },
   "statusLine": {
@@ -77,4 +66,5 @@ base=$(cat <<'JSON'
 JSON
 )
 
-jq -n --argjson current "$current" --argjson base "$base" '$current * $base'
+# del : le hook Notification a été abandonné, le retirer aussi du fichier local.
+jq -n --argjson current "$current" --argjson base "$base" '($current * $base) | del(.hooks.Notification)'
