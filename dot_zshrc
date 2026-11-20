@@ -43,10 +43,10 @@ bindkey '^[OB' history-substring-search-down
 
 # Aliases — eza (replaces ls)
 if command -v eza &> /dev/null; then
-    alias ls='eza --color=auto --icons'
-    alias ll='eza -lah --git --icons'
-    alias la='eza -a --icons'
-    alias tree='eza --tree --icons'
+    alias ls='eza --color=auto --icons=auto'
+    alias ll='eza -lah --git --icons=auto'
+    alias la='eza -a --icons=auto'
+    alias tree='eza --tree --icons=auto'
 else
     alias ls='ls --color=auto'
     alias ll='ls -lah --color=auto'
