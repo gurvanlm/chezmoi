@@ -130,4 +130,10 @@ if ! fc-list | grep -qi "JetBrainsMono Nerd Font"; then
 else
     echo "JetBrains Mono Nerd Font is already installed."
 fi
+
+# Police de secours : caractères CJK et nombres cerclés (㉓…) absents de JetBrains Mono
+if ! dpkg -s fonts-noto-cjk &> /dev/null; then
+    echo "Installing Noto CJK fonts..."
+    sudo apt-get install -y fonts-noto-cjk
+fi
 {{- end }}
